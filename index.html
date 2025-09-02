@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methods Site</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #0f0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 8px 0;
+    }
+    a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    a:hover {
+      color: #ff0;
+    }
+    #viewer {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #444;
+      background: #222;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 500px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Methods Library</h1>
+  <p>Click a method to view:</p>
+  <ul id="methodList"></ul>
+
+  <div id="viewer">Select a method to view its content.</div>
+
+  <script>
+    const methods = [
+      "Cheap Shein.txt",
+      "Hit Amazon SC.txt",
+      "How To Use Cookies.txt",
+      "Lime 4 Pound Credit.txt",
+      "Non vbv checker.txt",
+      "Sains Reduced Barcodes.txt",
+      "Shein 2 Free Gifts.txt",
+      "StoreCardGen2.txt",
+      "Tesco Coupon Guide.txt",
+      "Test Sains Barcodes.txt",
+      "What Not Credit.txt"
+    ];
+
+    const list = document.getElementById("methodList");
+    const viewer = document.getElementById("viewer");
+
+    methods.forEach(file => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.textContent = file.replace(".txt", "");
+      link.onclick = () => loadMethod(file);
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+
+    function loadMethod(file) {
+      fetch(`/methods/${file}`)
+        .then(res => res.text())
+        .then(text => {
+          viewer.textContent = text;
+        })
+        .catch(err => {
+          viewer.textContent = "⚠️ Error loading file: " + err;
+        });
+    }
+  </script>
+</body>
+</html>
